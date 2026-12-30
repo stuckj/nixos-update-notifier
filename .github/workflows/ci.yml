@@ -54,7 +54,7 @@ jobs:
           toolchain: ${{ steps.msrv.outputs.version }}
       - uses: Swatinem/rust-cache@v2
       - name: cargo check (core + daemon)
-        # Overrides rust-toolchain.toml, which pins `stable`.
+        # Overrides rust-toolchain.toml, which pins an exact release.
         env:
           RUSTUP_TOOLCHAIN: ${{ steps.msrv.outputs.version }}
         run: cargo check --locked -p nun-core -p nixos-update-notifier --all-targets
