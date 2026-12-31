@@ -94,7 +94,7 @@ impl ksni::Tray for NixTray {
     }
 
     /// Left-click opens the update list.
-    fn activate(&mut self, _x: i32, _y: i32) {
+    fn activate(&mut self, _x: i32, _y: i32, _xdg_token: Option<String>) {
         self.send(Command::ViewUpdates);
     }
 
@@ -106,7 +106,7 @@ impl ksni::Tray for NixTray {
             StandardItem {
                 label: "Show apply progress…".into(),
                 icon_name: "system-run".into(),
-                activate: Box::new(|t: &mut Self| t.send(Command::ShowProgress)),
+                activate: Box::new(|t: &mut Self, _| t.send(Command::ShowProgress)),
                 ..Default::default()
             }
             .into()
@@ -116,7 +116,7 @@ impl ksni::Tray for NixTray {
             StandardItem {
                 label: "Check now".into(),
                 icon_name: "view-refresh".into(),
-                activate: Box::new(|t: &mut Self| t.send(Command::CheckNow)),
+                activate: Box::new(|t: &mut Self, _| t.send(Command::CheckNow)),
                 ..Default::default()
             }
             .into(),
@@ -128,7 +128,7 @@ impl ksni::Tray for NixTray {
                 label: "View updates…".into(),
                 icon_name: "dialog-information".into(),
                 enabled: true,
-                activate: Box::new(|t: &mut Self| t.send(Command::ViewUpdates)),
+                activate: Box::new(|t: &mut Self, _| t.send(Command::ViewUpdates)),
                 ..Default::default()
             }
             .into(),
@@ -136,7 +136,7 @@ impl ksni::Tray for NixTray {
                 label: self.apply_item().0,
                 icon_name: "system-software-update".into(),
                 enabled: self.apply_item().1,
-                activate: Box::new(|t: &mut Self| t.send(Command::Apply)),
+                activate: Box::new(|t: &mut Self, _| t.send(Command::Apply)),
                 ..Default::default()
             }
             .into(),
@@ -144,7 +144,7 @@ impl ksni::Tray for NixTray {
                 label: "Dismiss until next check".into(),
                 icon_name: "window-close".into(),
                 enabled: updates,
-                activate: Box::new(|t: &mut Self| t.send(Command::Dismiss)),
+                activate: Box::new(|t: &mut Self, _| t.send(Command::Dismiss)),
                 ..Default::default()
             }
             .into(),
@@ -152,14 +152,14 @@ impl ksni::Tray for NixTray {
             StandardItem {
                 label: "Settings".into(),
                 icon_name: "configure".into(),
-                activate: Box::new(|t: &mut Self| t.send(Command::Settings)),
+                activate: Box::new(|t: &mut Self, _| t.send(Command::Settings)),
                 ..Default::default()
             }
             .into(),
             StandardItem {
                 label: "Quit".into(),
                 icon_name: "application-exit".into(),
-                activate: Box::new(|t: &mut Self| t.send(Command::Quit)),
+                activate: Box::new(|t: &mut Self, _| t.send(Command::Quit)),
                 ..Default::default()
             }
             .into(),
