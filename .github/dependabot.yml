@@ -48,3 +48,12 @@ updates:
           - "*"
     commit-message:
       prefix: ci
+
+  # The Rust release in rust-toolchain.toml. A PR of its own, so the lints that come
+  # with a new release can be fixed there without holding anything else up.
+  - package-ecosystem: rust-toolchain
+    directory: "/"
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: deps
