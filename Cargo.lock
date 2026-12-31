@@ -936,7 +936,7 @@ dependencies = [
 
 [[package]]
 name = "nixos-update-notifier"
-version = "0.10.9"
+version = "0.10.10"
 dependencies = [
  "anyhow",
  "clap",
@@ -951,7 +951,7 @@ dependencies = [
 
 [[package]]
 name = "nixos-update-notifier-gtk"
-version = "0.10.9"
+version = "0.10.10"
 dependencies = [
  "anyhow",
  "clap",
@@ -973,7 +973,7 @@ dependencies = [
 
 [[package]]
 name = "nun-core"
-version = "0.10.9"
+version = "0.10.10"
 dependencies = [
  "anyhow",
  "directories",
