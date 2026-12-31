@@ -14,11 +14,13 @@ path = "src/main.rs"
 
 [dependencies]
 nun-core = { path = "../core" }
-# Pure-Rust deps only — the daemon links NO system C libraries (ksni 0.3 uses zbus).
+# Pure-Rust deps only — the daemon links NO system C libraries (ksni 0.4 uses zbus).
 # So CI can build this on bare Ubuntu with no apt packages.
-ksni = "0.3"
+ksni = "0.4"
 tokio = { workspace = true }
-zbus = { workspace = true }
+# The daemon runs on tokio; without this feature its zbus would start a second runtime
+# (async-io). ksni 0.4 has its own zbus 6, so it no longer turns this on for us.
+zbus = { workspace = true, features = ["tokio"] }
 serde_json = { workspace = true }
 clap = { workspace = true }
 tracing = { workspace = true }

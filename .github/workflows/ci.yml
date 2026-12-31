@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   # Tier 1: fast pure-logic tests + lint. The core and daemon crates link NO system
-  # libraries (ksni 0.3 / zbus / tokio are pure Rust), so this runs on a bare runner with
+  # libraries (ksni 0.4 / zbus / tokio are pure Rust), so this runs on a bare runner with
   # no apt packages. The GTK crate is intentionally excluded here — it is exercised by the
   # `nix` job below.
   lint-test:

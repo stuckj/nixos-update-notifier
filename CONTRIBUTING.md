@@ -38,7 +38,7 @@ using `cargoLock.lockFile = ./Cargo.lock`.
 
 Three crates in a Cargo workspace. The split exists so the logic and the daemon carry **no
 GUI dependency**, which is what lets CI test them on a bare runner with no system libraries
-(ksni 0.3, zbus and tokio are pure Rust; only the GTK crate links C libraries).
+(ksni 0.4, zbus and tokio are pure Rust; only the GTK crate links C libraries).
 
 ```
 crates/
